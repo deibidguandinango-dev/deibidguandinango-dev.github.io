@@ -1,7 +1,12 @@
 # Build settings
-gems:
+plugins:
   - jemoji
   - jekyll-paginate
+
+# Collections
+collections:
+  projects:
+    output: false
 
 # Site settings
 title: "DAVID RUMIÑAHUI"
