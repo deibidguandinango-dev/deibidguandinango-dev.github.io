@@ -1,0 +1,122 @@
+---
+---
+<!DOCTYPE html>
+<html>
+  {% include head.html %}
+  <body>
+    {% include header.html %}
+
+    <div class="teaserimage">
+      <div class="teaserimage-image" {% if site.cover %}style="background-image: url({{ site.cover | prepend: site.baseurl }})"{% endif %}>
+        Teaser Image
+      </div>
+    </div>
+
+    <header class="blog-header">
+      {% if site.logo %}
+        <a class="blog-logo" href="{{site.url}}{{site.baseurl}}" style="background-image: url('{{ site.logo | prepend: site.baseurl }}')">{{ site.title }}</a>
+      {% endif %}
+      <h1 class="blog-title">{{ site.title }}</h1>
+      <h2 class="blog-description">Proyectos</h2>
+      <div class="custom-links">
+        <a href="{{ '/' | prepend: site.baseurl }}">← Inicio</a>
+        &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href="{{ '/about/' | prepend: site.baseurl }}">Acerca de mí</a>
+      </div>
+    </header>
+
+    <main class="content" role="main">
+
+      <!-- Filtro de etiquetas -->
+      <div class="projects-filter" style="text-align:center; margin: 20px 0 10px;">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        {% assign all_tags = site.projects | map: "tags" | join: "," | split: "," | uniq | sort %}
+        {% for tag in all_tags %}
+          {% assign tag_clean = tag | strip %}
+          {% if tag_clean != "" %}
+            <button class="filter-btn" data-filter="{{ tag_clean | downcase | replace: ' ', '-' | replace: '/', '-' }}">{{ tag_clean }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Grid de tarjetas -->
+      <div class="projects-grid">
+        {% assign sorted_projects = site.projects | sort: "order" %}
+        {% for project in sorted_projects %}
+        <div class="project-card" data-tags="{{ project.tags | join: ',' | downcase | replace: ' ', '-' | replace: '/', '-' }}">
+          <div class="project-card-image">
+            {% if project.image != "" and project.image %}
+              <img src="{{ project.image | prepend: site.baseurl }}" alt="{{ project.title }}" loading="lazy">
+            {% else %}
+              <div class="project-card-no-image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-card-title">{{ project.title }}</h3>
+            <p class="project-card-desc">{{ project.description }}</p>
+            <div class="project-card-tags">
+              {% for tag in project.tags %}
+                <span class="project-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+            <div class="project-card-links">
+              {% if project.repo != "" and project.repo %}
+                <a href="{{ project.repo }}" target="_blank" rel="noopener" class="project-link project-link-repo">
+                  <i class="fa fa-github"></i> Código
+                </a>
+              {% endif %}
+              {% if project.demo != "" and project.demo %}
+                <a href="{{ project.demo }}" target="_blank" rel="noopener" class="project-link project-link-demo">
+                  <i class="fa fa-external-link"></i> Demo
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </main>
+
+    <div class="bottom-closer">
+      <div class="background-closer-image" {% if site.cover %}style="background-image: url({{ site.cover | prepend: site.baseurl }})"{% endif %}>
+        Image
+      </div>
+      <div class="inner">
+        <h1 class="blog-title">{{ site.title }}</h1>
+        <h2 class="blog-description">{{ site.description }}</h2>
+        <a href="{{ "/" | prepend: site.baseurl }}" class="btn">Volver al inicio</a>
+      </div>
+    </div>
+
+    {% include javascripts.html %}
+
+    <script>
+      // Filtro de tarjetas por etiqueta
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          cards.forEach(card => {
+            if (filter === 'all') {
+              card.style.display = '';
+            } else {
+              const tags = card.dataset.tags.split(',');
+              card.style.display = tags.includes(filter) ? '' : 'none';
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

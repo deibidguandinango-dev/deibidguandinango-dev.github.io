@@ -3,12 +3,17 @@ gems:
   - jemoji
   - jekyll-paginate
 
+# Collections
+collections:
+  projects:
+    output: false
+
 # Site settings
 title: "DAVID RUMIÑAHUI"
 description: > # this means to ignore newlines until "email:"
-  Portafolio y blog personal de David RumiÑahui
+  Portafolio y web personal de David Rumiñahui
 
-email: a-mail@mail.mail
+email: davydrumy@gmail.com
 #blog logo
 logo: "/assets/images/df_logo.jpg"
 float_logo: true # true, false (default)
@@ -24,8 +29,8 @@ paginate:	5
 
 url: "https://deibidguandinango-dev.github.io" # the base hostname & protocol for your site
 baseurl: ""
-#used to display twitter cards
-twitter_handle: '@davidrumiÑahui'
+#used to display X cards
+twitter_handle: '@david_rumy'
 
 #fill in disqus shortname to use disqus
 #disqus: disqus-shortname
@@ -34,26 +39,19 @@ twitter_handle: '@davidrumiÑahui'
 
 # social icons and sharing options
 social:
-  - icon:	twitter
-    url:	https://twitter.com/dirkfabisch
-    desc: Follow me on twitter
-    share_url: http://twitter.com/share
-    share_title: ?text=
-    share_link: "&amp;url="
-
-#  - icon:	facebook
-#    url:	https://facebook.com/???
-#    desc: Connect with me facebook
-#    share_url: https://www.facebook.com/sharer.php
-#    share_title: ?t=
-#    share_link: "&amp;u="
-
   - icon:	github
     url:	https://github.com/drguandinango
     desc:	Fork me on github
     share_url:
     share_title:
     share_link:
+
+  - icon:	x
+    url:	https://x.com/david_rumy
+    desc: Sígueme en X
+    share_url: https://x.com/intent/tweet
+    share_title: ?text=
+    share_link: "&amp;url="
 
 #  - icon:	google-plus
 #    url:	https://google.com/???

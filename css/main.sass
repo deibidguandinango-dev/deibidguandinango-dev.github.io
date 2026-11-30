@@ -588,6 +588,165 @@ body
       font-style: normal
       text-decoration: none
       cursor: pointer
+
+/* =============================================
+   SECCIÓN DE PROYECTOS - TARJETAS
+   ============================================= */
+
+/* Filtros */
+.projects-filter
+  text-align: center
+  margin: 24px 0 16px
+  .filter-btn
+    display: inline-block
+    margin: 4px 4px
+    padding: 6px 16px
+    border-radius: 999em
+    border: 1.5px solid #ccc
+    background: transparent
+    color: #666
+    font-size: 13px
+    cursor: pointer
+    font-family: $font-sans
+    transition: all 0.2s ease
+    &:hover
+      border-color: #57ad68
+      color: #57ad68
+    &.active
+      background: #57ad68
+      border-color: #57ad68
+      color: #fff
+      font-weight: 600
+
+/* Grid de tarjetas */
+.projects-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+  gap: 24px
+  max-width: 960px
+  margin: 0 auto
+  padding: 20px 24px 60px
+  @media (max-width: 600px)
+    grid-template-columns: 1fr
+    padding: 16px 16px 40px
+
+/* Tarjeta individual */
+.project-card
+  border-radius: 10px
+  border: 1px solid #e8e8e6
+  overflow: hidden
+  background: #fff
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07)
+  display: flex
+  flex-direction: column
+  transition: transform 0.2s ease, box-shadow 0.2s ease
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 8px 24px rgba(0,0,0,0.13)
+
+/* Imagen de la tarjeta */
+.project-card-image
+  width: 100%
+  height: 160px
+  overflow: hidden
+  background: #f5f5f3
+  img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    display: block
+    transition: transform 0.3s ease
+  .project-card:hover &
+    img
+      transform: scale(1.04)
+
+/* Placeholder cuando no hay imagen */
+.project-card-no-image
+  width: 100%
+  height: 100%
+  display: flex
+  align-items: center
+  justify-content: center
+  background: linear-gradient(135deg, #f0f0ee 0%, #e5e5e3 100%)
+  svg
+    width: 48px
+    height: 48px
+    color: #bbb
+    stroke: #bbb
+
+/* Cuerpo de la tarjeta */
+.project-card-body
+  padding: 18px 20px 20px
+  flex: 1
+  display: flex
+  flex-direction: column
+
+.project-card-title
+  font-family: $font-sans
+  font-size: 18px
+  font-weight: 700
+  color: #333
+  margin: 0 0 8px
+  line-height: 1.3
+
+.project-card-desc
+  font-family: $font-sans
+  font-size: 14px
+  color: #666
+  line-height: 1.6
+  margin: 0 0 14px
+  flex: 1
+
+/* Etiquetas / tags */
+.project-card-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  margin-bottom: 16px
+
+.project-tag
+  display: inline-block
+  padding: 3px 10px
+  border-radius: 999em
+  background: #f0f7f2
+  color: #2e7d4f
+  font-size: 11px
+  font-weight: 600
+  font-family: $font-sans
+  letter-spacing: 0.03em
+
+/* Links: Código y Demo */
+.project-card-links
+  display: flex
+  gap: 10px
+  flex-wrap: wrap
+
+.project-link
+  display: inline-flex
+  align-items: center
+  gap: 5px
+  padding: 7px 14px
+  border-radius: 6px
+  font-size: 13px
+  font-weight: 600
+  font-family: $font-sans
+  text-decoration: none
+  transition: opacity 0.2s
+  &:hover
+    opacity: 0.82
+    text-decoration: none
+
+.project-link-repo
+  background: #24292e
+  color: #fff !important
+  i
+    font-size: 14px
+
+.project-link-demo
+  background: #57ad68
+  color: #fff !important
+  i
+    font-size: 13px
       height: 44px
       background: #57ad68
       color: #fff
@@ -694,3 +853,162 @@ pre
     font-size: 22px
     line-height: 1
     cursor: pointer
+
+/* =============================================
+   SECCIÓN DE PROYECTOS - TARJETAS
+   ============================================= */
+
+/* Filtros */
+.projects-filter
+  text-align: center
+  margin: 24px 0 16px
+  .filter-btn
+    display: inline-block
+    margin: 4px 4px
+    padding: 6px 16px
+    border-radius: 999em
+    border: 1.5px solid #ccc
+    background: transparent
+    color: #666
+    font-size: 13px
+    cursor: pointer
+    font-family: $font-sans
+    transition: all 0.2s ease
+    &:hover
+      border-color: #57ad68
+      color: #57ad68
+    &.active
+      background: #57ad68
+      border-color: #57ad68
+      color: #fff
+      font-weight: 600
+
+/* Grid de tarjetas */
+.projects-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+  gap: 24px
+  max-width: 960px
+  margin: 0 auto
+  padding: 20px 24px 60px
+  @media (max-width: 600px)
+    grid-template-columns: 1fr
+    padding: 16px 16px 40px
+
+/* Tarjeta individual */
+.project-card
+  border-radius: 10px
+  border: 1px solid #e8e8e6
+  overflow: hidden
+  background: #fff
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07)
+  display: flex
+  flex-direction: column
+  transition: transform 0.2s ease, box-shadow 0.2s ease
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 8px 24px rgba(0,0,0,0.13)
+
+/* Imagen de la tarjeta */
+.project-card-image
+  width: 100%
+  height: 160px
+  overflow: hidden
+  background: #f5f5f3
+  img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    display: block
+    transition: transform 0.3s ease
+  .project-card:hover &
+    img
+      transform: scale(1.04)
+
+/* Placeholder cuando no hay imagen */
+.project-card-no-image
+  width: 100%
+  height: 100%
+  display: flex
+  align-items: center
+  justify-content: center
+  background: linear-gradient(135deg, #f0f0ee 0%, #e5e5e3 100%)
+  svg
+    width: 48px
+    height: 48px
+    color: #bbb
+    stroke: #bbb
+
+/* Cuerpo de la tarjeta */
+.project-card-body
+  padding: 18px 20px 20px
+  flex: 1
+  display: flex
+  flex-direction: column
+
+.project-card-title
+  font-family: $font-sans
+  font-size: 18px
+  font-weight: 700
+  color: #333
+  margin: 0 0 8px
+  line-height: 1.3
+
+.project-card-desc
+  font-family: $font-sans
+  font-size: 14px
+  color: #666
+  line-height: 1.6
+  margin: 0 0 14px
+  flex: 1
+
+/* Etiquetas / tags */
+.project-card-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  margin-bottom: 16px
+
+.project-tag
+  display: inline-block
+  padding: 3px 10px
+  border-radius: 999em
+  background: #f0f7f2
+  color: #2e7d4f
+  font-size: 11px
+  font-weight: 600
+  font-family: $font-sans
+  letter-spacing: 0.03em
+
+/* Links: Código y Demo */
+.project-card-links
+  display: flex
+  gap: 10px
+  flex-wrap: wrap
+
+.project-link
+  display: inline-flex
+  align-items: center
+  gap: 5px
+  padding: 7px 14px
+  border-radius: 6px
+  font-size: 13px
+  font-weight: 600
+  font-family: $font-sans
+  text-decoration: none
+  transition: opacity 0.2s
+  &:hover
+    opacity: 0.82
+    text-decoration: none
+
+.project-link-repo
+  background: #24292e
+  color: #fff !important
+  i
+    font-size: 14px
+
+.project-link-demo
+  background: #57ad68
+  color: #fff !important
+  i
+    font-size: 13px
