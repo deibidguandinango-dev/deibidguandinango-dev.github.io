@@ -3,6 +3,11 @@ gems:
   - jemoji
   - jekyll-paginate
 
+# Collections
+collections:
+  projects:
+    output: false
+
 # Site settings
 title: "DAVID RUMIÑAHUI"
 description: > # this means to ignore newlines until "email:"
